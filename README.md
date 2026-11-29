@@ -51,6 +51,6 @@ This how-to describes released, tested behavior only. Limits and unfinished work
 are stated explicitly. Internal lab runbooks and architecture notes are not part
 of this public guide.
 
-How-to revision: 91782d9619868470816def7e88e202cb672b9864
+How-to revision: e6032d7756e323e47c257c5c1bccc8d9594ad69a
 
 For hosting, support and contact requests, visit [kobozo.io](https://kobozo.io/contact/).
