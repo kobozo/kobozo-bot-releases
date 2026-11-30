@@ -40,6 +40,46 @@ link. Images show inline; audio has playback controls.
 A bot with no provider selected says so in one sentence and offers a written
 alternative. It does not open a website or use another tool to work around it.
 
+## Have an answer read aloud
+
+If a bot has a speech output model, every answer it writes has a small speaker
+button under it. Choose it to hear that answer. Choose it again, or the stop
+square, to stop. Only one answer plays at a time.
+
+![Chief's answers with a speaker button, the last one playing](images/voice-replies-chat.png)
+
+*Demo capture: the speaker button under each answer; the last one is playing.*
+
+The audio is made when you ask for it, by the bot's own speech output model
+only, and it is not saved: nothing is added to the Library and nothing is kept
+on the server. Code, tables, links and formatting are left out of what is read,
+and long answers are shortened to the first 4,000 characters. A bot without a speech output model shows no button, and a
+local-only workspace never sends text to a cloud speech model.
+
+![Phone view with the speaker button under an answer](images/voice-replies-mobile.png)
+
+*Demo capture on a phone.*
+
+### Voice and language
+
+Open **Edit agent** and choose a speech output model. Three more settings appear:
+
+![Edit agent with voice, language and automatic reading](images/voice-replies-editor.png)
+
+*Demo capture: voice, language and automatic reading in Edit agent.*
+
+- **Voice**: the name of a voice as your speech model knows it. Leave it empty for
+  the model's default voice.
+- **Voice language**: automatic by default, so the speech model decides. Choosing
+  a language passes it on, but not every speech model supports every language or
+  dialect (some ignore it), so check the result with your own model before
+  relying on it.
+- **Read new answers aloud automatically**: off by default. When on, an answer
+  that arrives while the chat is open is read once. Browsers often block automatic
+  playback; the speaker button then keeps working.
+
+The demo uses a short example sound, not a real voice.
+
 ## Library
 
 Open **My workspace → Library** (or the **Library** tab in **Details** on a bot, then **Open library**). You see

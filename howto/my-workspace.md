@@ -175,6 +175,12 @@ Company keys**. Personal keys are allowed only when you (or another
 administrator) permit them. There is no silent cloud fallback: a run uses the
 model you configured.
 
+On a single-computer install you add providers yourself. Open **Models → Model
+connections**: it lists only the providers you have linked and their models.
+Choose **Add provider**, pick the provider, paste its API key and
+save. The provider then appears in the list and its models become available to
+your bots. **Cancel** closes the form without saving.
+
 When your server has a decision model (Jev or LAYA), **Models → Default model**
 also shows **Workspace decision model**. With one selected, the server makes
 small, fast judgments with it instead of an extra chat-model call. After a
