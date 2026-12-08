@@ -21,7 +21,7 @@ product captures, not mockups.
 
 ## Downloads
 
-[Latest preview release](https://github.com/kobozo/kobozo-bot-releases/releases/latest)
+[Latest stable release](https://github.com/kobozo/kobozo-bot-releases/releases/latest)
 includes `install.sh`, the compiled server archive, the universal Mac ZIP and
 `SHA256SUMS`. Hosting and contact: [kobozo.io/contact](https://kobozo.io/contact/).
 

@@ -12,7 +12,7 @@ closed until you open it. Every page after that sits on its own sheet under
 the title, with one line that says what the page is for.
 
 On the web, an administrator switches between **Personal** and **Organization**.
-On a narrow screen that switch stays at the top of the page. Organization settings cover users, backups, sign-in,
+On a narrow screen that switch stays at the top of the page. **Organization settings > Overview** includes the installation country, used to recognise national ID numbers. Organization settings cover users, backups, sign-in,
 company model keys, the project environment (inbound webhooks and channels),
 the default for new workspaces, diagnostics, OpenTelemetry, network printers
 and server updates. A member only sees personal settings. In the Mac app those
@@ -180,6 +180,28 @@ connections**: it lists only the providers you have linked and their models.
 Choose **Add provider**, pick the provider, paste its API key and
 save. The provider then appears in the list and its models become available to
 your bots. **Cancel** closes the form without saving.
+
+On the single-computer app you can also choose **ChatGPT subscription** instead
+of an API key. First turn on **Allow sign-in methods that may conflict with
+provider terms** on this page and confirm with your password. The method stays
+hidden until you do. If OpenAI issued a client ID for this app, save it here;
+leave it empty and the app registers itself. The first sign-in comes back with
+the client ID OpenAI issued, and the next sign-in reuses that ID. **Sign in with ChatGPT** opens
+OpenAI's page. Come back when it finishes.
+Models from that account show **Using ChatGPT plan** and **Manage usage**.
+Routines do not use the plan until you turn that on under **Models**. A team
+server or a Proxmox install does not offer this sign-in: the choice stays
+hidden, and once restricted methods are allowed the page only says it is
+available in the single-computer app. Use an API key there.
+Known limitation: OpenAI lists named partners and open-source integrations
+for plan usage at https://learn.chatgpt.com/docs/sign-in-with-chatgpt, and
+§1 of the Sign in with ChatGPT terms (effective 4 November 2026,
+https://openai.com/policies/sign-in-with-chatgpt-terms/) forbids
+impersonation. OpenAI may refuse plan usage for this private client. The
+app registers as Kobozo Bot. If OpenAI refuses, the message is "OpenAI
+hasn't enabled ChatGPT plan usage for this app; use an API key instead."
+This sign-in has been tested with test doubles; a check with a real ChatGPT
+account is still open.
 
 When your server has a decision model (Jev or LAYA), **Models → Default model**
 also shows **Workspace decision model**. With one selected, the server makes

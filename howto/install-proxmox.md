@@ -12,24 +12,20 @@ orchestrator LXC and opens a web setup wizard. Product source is not included.
 
 ## Download and install
 
-<!-- stable-install-url: https://github.com/kobozo/kobozo-bot-releases/releases -->
+<!-- stable-install-url: https://github.com/kobozo/kobozo-bot-releases/releases/latest -->
 <!-- The downloads link in step 1 is generated from the marker above.
-     Switch that marker back to
-     https://github.com/kobozo/kobozo-bot-releases/releases/latest
-     once a signed stable release is current. While that marker is
-     releases/latest, the release workflow republishes this page only after
-     that release's install.sh contains --proxmox and the release carries
-     manifest.json, manifest.json.sig and a Linux .deb. -->
+     The release workflow republishes this page only after that release's
+     install.sh contains --proxmox and the release carries manifest.json,
+     manifest.json.sig and a Linux .deb. -->
 
-1. Open the [newest release, including betas](https://github.com/kobozo/kobozo-bot-releases/releases).
-   Download `install.sh` from the first release on that page. That page lists
-   every release, newest first, betas included. From a shell, the same tag is
-   the first entry of
-   `https://api.github.com/repos/kobozo/kobozo-bot-releases/releases?per_page=1`,
-   and the file is
-   `https://github.com/kobozo/kobozo-bot-releases/releases/download/<tag>/install.sh`.
-   Do not use `releases/latest` for this step until a signed stable release is
-   current. That link is still an older preview.
+1. Open the [latest release](https://github.com/kobozo/kobozo-bot-releases/releases/latest).
+   `releases/latest/download/install.sh` is always the newest stable release.
+   Download `install.sh` from that release:
+
+   ```bash
+   curl -fsSL https://github.com/kobozo/kobozo-bot-releases/releases/latest/download/install.sh -o install.sh
+   ```
+
 2. Download `SHA256SUMS` from that same release and check the file:
    `grep ' install.sh$' SHA256SUMS | sha256sum -c -`.
 3. Run `bash install.sh --proxmox` as root on the Proxmox host. Without
@@ -60,8 +56,13 @@ trusted proxy in front. Do not skip TLS verification.
 
 1. Choose the first administrator email and password. That retires the
    installation token.
-2. In **Proxmox**, confirm the host. In **Computers**, choose storage, bridge,
-   VLAN if any, sizes and unused IDs, then install the project template.
+2. In **Proxmox**, confirm the host. In **Computers** (“Where your bots will work”),
+   set **Your organisation**. That country is how Kobozo recognises national ID
+   numbers in outgoing messages. The browser language is only a suggestion until
+   you save it. You can skip it; with no country, Belgium and the Netherlands
+   both apply. You can change it later under **Organization settings > Overview**.
+   On the same step, choose storage, bridge, VLAN if any, sizes and unused IDs,
+   then install the project template.
 3. In **Backups**, choose a Proxmox backup server, network share or disk. A backup server can be limited so Kobozo adds backups and cannot delete them; the server then prunes on its own schedule (7 daily, 4 weekly). Kobozo's own job keeps all copies; your backup server's prune job removes old ones. Other backup jobs on this storage are not changed. The page keeps saying that add-only setup is not verified until an administrator confirms the backup user, the datastore ACL and the prune job. A network share or USB disk cannot block deletion that way. The nightly job and Back up now both use that job's retention (7 daily, 4 weekly) and do not use the storage entry's retention. You can skip once. Skipping leaves a permanent warning until an administrator sets a destination under **My workspace → Backups**. A screenshot of this step is still pending a lab capture (`docs/backup-lab.md`).
 4. In **Models**, pick local-only operation or named cloud endpoints. Enter the
    URL and key. **Detect models** lists what that server serves; you can also

@@ -4,7 +4,7 @@ Public installers, desktop downloads and how-to for [Kobozo Bot](https://kobozo.
 The product source is maintained in a separate private repository. This repository
 is a distribution channel, not an open-source release of the product.
 
-[Download the latest preview](https://github.com/kobozo/kobozo-bot-releases/releases/latest).
+[Download the latest stable release](https://github.com/kobozo/kobozo-bot-releases/releases/latest).
 
 The server installer supports Proxmox VE 9 on x86-64. It installs an orchestrator
 LXC and opens a web setup wizard. The Mac client supports Intel and Apple Silicon
@@ -41,7 +41,7 @@ product captures, not mockups.
 
 ## Downloads
 
-[Latest preview release](https://github.com/kobozo/kobozo-bot-releases/releases/latest)
+[Latest stable release](https://github.com/kobozo/kobozo-bot-releases/releases/latest)
 includes `install.sh`, the compiled server archive, the universal Mac ZIP and
 `SHA256SUMS`. Hosting and contact: [kobozo.io/contact](https://kobozo.io/contact/).
 
@@ -51,6 +51,6 @@ This how-to describes released, tested behavior only. Limits and unfinished work
 are stated explicitly. Internal lab runbooks and architecture notes are not part
 of this public guide.
 
-How-to revision: 4c66d9cc8cef77b782232e4e75359b5a9a38016f
+How-to revision: b7f37af3bf5946364dcffc4bd6af46fe6c0b5d78
 
 For hosting, support and contact requests, visit [kobozo.io](https://kobozo.io/contact/).
